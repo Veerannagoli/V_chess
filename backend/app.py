@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import re
@@ -19,6 +20,7 @@ from flask import (
     redirect,
 )
 from werkzeug.utils import secure_filename
+from PIL import Image, ImageOps
 
 
 # ==================================================
@@ -63,12 +65,113 @@ app.config.update(
 # DATABASE
 # ==================================================
 
+# TiDB / MySQL is used when MYSQL_HOST is set; otherwise a local SQLite file.
+USE_MYSQL = bool(os.environ.get("MYSQL_HOST"))
+
+
+class Row(dict):
+    """Allow row["name"] and row[0], like sqlite3.Row."""
+
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return list(self.values())[key]
+        return super().__getitem__(key)
+
+
+class Result:
+    def __init__(self, cursor):
+        self.lastrowid = cursor.lastrowid
+        names = [column[0] for column in cursor.description or []]
+        self.rows = [Row(zip(names, values)) for values in cursor.fetchall()] if names else []
+
+    def fetchone(self):
+        return self.rows[0] if self.rows else None
+
+    def fetchall(self):
+        return self.rows
+
+
+class MySQL:
+    def __init__(self):
+        import mysql.connector
+
+        ca = os.environ.get("MYSQL_SSL_CA", "")
+        if not os.path.isfile(ca):
+            ca = "/etc/ssl/certs/ca-certificates.crt"
+
+        options = {
+            "host": os.environ["MYSQL_HOST"],
+            "port": int(os.environ.get("MYSQL_PORT", "4000")),
+            "user": os.environ.get("MYSQL_USERNAME") or os.environ.get("MYSQL_USER"),
+            "password": os.environ.get("MYSQL_PASSWORD", ""),
+            "database": os.environ.get("MYSQL_DATABASE", "velocity_chess_academy"),
+            "connection_timeout": 20,
+        }
+        if os.environ.get("MYSQL_SSL_DISABLED") == "1":  # local testing only
+            options["ssl_disabled"] = True
+        else:
+            options.update(ssl_ca=ca, ssl_verify_cert=True, ssl_verify_identity=True)
+
+        self.connection = mysql.connector.connect(**options)
+
+    def execute(self, sql, params=()):
+        sql = sql.replace("INSERT OR IGNORE", "INSERT IGNORE").replace("?", "%s")
+        sql = re.sub(r"\bsettings \(key, value\)", "settings (`key`, `value`)", sql)
+        sql = re.sub(r"\bWHERE key =", "WHERE `key` =", sql)
+        cursor = self.connection.cursor(buffered=True)
+        cursor.execute(sql, tuple(params))
+        result = Result(cursor)
+        cursor.close()
+        return result
+
+    def commit(self):
+        self.connection.commit()
+
+    def rollback(self):
+        self.connection.rollback()
+
+    def close(self):
+        self.connection.close()
+
+
+def init_mysql_tables(connection):
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS content (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            kind VARCHAR(20) NOT NULL,
+            title VARCHAR(160) NOT NULL DEFAULT '',
+            description VARCHAR(1200) NOT NULL DEFAULT '',
+            image VARCHAR(500) NOT NULL,
+            sort_order INT NOT NULL DEFAULT 0,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            status VARCHAR(20) NOT NULL DEFAULT 'published',
+            youtube_url VARCHAR(500) NOT NULL DEFAULT ''
+        ) DEFAULT CHARSET=utf8mb4
+    """)
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS settings (
+            `key` VARCHAR(100) NOT NULL PRIMARY KEY,
+            `value` VARCHAR(1000) NOT NULL
+        ) DEFAULT CHARSET=utf8mb4
+    """)
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS uploads (
+            name VARCHAR(80) NOT NULL PRIMARY KEY,
+            mime VARCHAR(40) NOT NULL,
+            data LONGBLOB NOT NULL
+        )
+    """)
+
+
 @contextmanager
 def db():
     """Open a connection, commit on success, roll back on error, always close."""
 
-    connection = sqlite3.connect(DB_PATH, timeout=10)
-    connection.row_factory = sqlite3.Row
+    if USE_MYSQL:
+        connection = MySQL()
+    else:
+        connection = sqlite3.connect(DB_PATH, timeout=10)
+        connection.row_factory = sqlite3.Row
 
     try:
         yield connection
@@ -84,32 +187,35 @@ def init_db():
     """Create tables and safely migrate an existing SQLite database."""
 
     with db() as connection:
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS content (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                kind TEXT NOT NULL,
-                title TEXT NOT NULL DEFAULT '',
-                description TEXT NOT NULL DEFAULT '',
-                image TEXT NOT NULL,
-                sort_order INTEGER NOT NULL DEFAULT 0,
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-            )
-        """)
+        if USE_MYSQL:
+            init_mysql_tables(connection)
+            columns = {row["Field"] for row in connection.execute("SHOW COLUMNS FROM content").fetchall()}
+        else:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS content (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    kind TEXT NOT NULL,
+                    title TEXT NOT NULL DEFAULT '',
+                    description TEXT NOT NULL DEFAULT '',
+                    image TEXT NOT NULL,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
 
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS settings (
-                key TEXT PRIMARY KEY,
-                value TEXT NOT NULL
-            )
-        """)
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS settings (
+                    key TEXT PRIMARY KEY,
+                    value TEXT NOT NULL
+                )
+            """)
 
-        # Detect existing columns before applying migrations.
-        columns = {
-            row["name"]
-            for row in connection.execute(
-                "PRAGMA table_info(content)"
-            ).fetchall()
-        }
+            columns = {
+                row["name"]
+                for row in connection.execute(
+                    "PRAGMA table_info(content)"
+                ).fetchall()
+            }
 
         if "status" not in columns:
             connection.execute("""
@@ -343,6 +449,7 @@ def serialize(row):
     """Convert a database row to JSON, adding the parsed YouTube ID."""
 
     item = dict(row)
+    item["created_at"] = str(item.get("created_at") or "")
     item["youtube_id"] = extract_youtube_id(item.get("youtube_url")) or ""
 
     return item
@@ -422,8 +529,32 @@ def save_image(upload):
     if not looks_like_image(header):
         return None, "That file is not a valid image."
 
+    data = upload.stream.read()
+
+    # Shrink photos to save bandwidth and space. GIFs are kept as they are.
+    if extension != "gif":
+        try:
+            image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+            image.thumbnail((1400, 1400))
+            output = io.BytesIO()
+            image.save(output, "WEBP", quality=80)
+        except Exception:
+            return None, "That image could not be read."
+        data, extension = output.getvalue(), "webp"
+
     stored_name = f"{uuid.uuid4().hex}.{extension}"
-    upload.save(UPLOADS / stored_name)
+
+    if USE_MYSQL:
+        # TiDB limits the size of one row.
+        if len(data) > 5 * 1024 * 1024:
+            return None, "That GIF is too large. The limit is 5 MB."
+        with db() as connection:
+            connection.execute(
+                "INSERT INTO uploads (name, mime, data) VALUES (?, ?, ?)",
+                (stored_name, f"image/{extension}", data),
+            )
+    else:
+        (UPLOADS / stored_name).write_bytes(data)
 
     return f"/uploads/{stored_name}", None
 
@@ -437,6 +568,11 @@ def remove_uploaded_image(image_path):
     filename = image_path.removeprefix("/uploads/")
 
     if not filename or Path(filename).name != filename:
+        return
+
+    if USE_MYSQL:
+        with db() as connection:
+            connection.execute("DELETE FROM uploads WHERE name = ?", (filename,))
         return
 
     try:
@@ -512,6 +648,19 @@ def uploaded_file(filename):
 
     if safe_name != filename:
         abort(404)
+
+    if USE_MYSQL:
+        with db() as connection:
+            row = connection.execute(
+                "SELECT mime, data FROM uploads WHERE name = ?", (safe_name,)
+            ).fetchone()
+
+        if not row:
+            abort(404)
+
+        response = app.response_class(bytes(row["data"]), mimetype=row["mime"])
+        response.headers["Cache-Control"] = "public, max-age=31536000"
+        return response
 
     # Upload names are unique, so browsers can keep them for a long time.
     return send_from_directory(UPLOADS, safe_name, max_age=31536000)
