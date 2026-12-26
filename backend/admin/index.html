@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Velocity Chess Academy · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo-box"><img src="/assets/velocity-logo.png" alt="Velocity Chess Academy" class="brand-logo"></span>
+      <small>Content admin</small>
+    </div>
+    <div class="nav-label">Manage</div>
+    <nav class="side-nav" aria-label="Content sections">
+      <button class="nav active" data-kind="gallery"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/></svg><span class="nav-text">Gallery</span> <b id="count-gallery">—</b></button>
+      <button class="nav" data-kind="achievement"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a3 3 0 0 0 3 3M16 6h4v1a3 3 0 0 1-3 3M12 13v4M8 21h8M10 17h4"/></svg><span class="nav-text">Achievements</span> <b id="count-achievement">—</b></button>
+      <button class="nav" data-kind="coach"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span class="nav-text">Coaches</span> <b id="count-coach">—</b></button>
+      <button class="nav" data-kind="youtube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/></svg><span class="nav-text">YouTube</span> <b id="count-youtube">—</b></button>
+    </nav>
+    <div class="sidebar-bottom"><button id="logoutBtn" class="logout"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Website content / <span id="crumb">Gallery</span></div>
+        <h1 id="pageTitle">Gallery</h1>
+        <p>Manage the content shown on your live academy website.</p>
+      </div>
+      <a class="view-site" href="/" target="_blank" rel="noreferrer">View live website <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </header>
+    <section class="stats" aria-label="Section summary">
+      <div class="stat"><span>Total items</span><strong id="totalItems">—</strong></div>
+      <div class="stat"><span>On the website</span><strong id="publishedItems">—</strong></div>
+      <div class="stat"><span>Hidden</span><strong id="hiddenItems">—</strong></div>
+    </section>
+    <section class="toolbar">
+      <div><h2 id="sectionHeading">Gallery images</h2><p id="sectionSub">Add, edit captions, or remove images.</p></div>
+      <button id="addBtn" class="primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addLabel">Add gallery image</span></button>
+    </section>
+    <section id="editor" class="editor hidden">
+      <div class="editor-head"><div><h2 id="editorTitle">Add content</h2><p>Changes are published to the website automatically.</p></div><button id="cancelBtn" class="icon-btn" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <form id="contentForm">
+        <label>Title / name<input name="title" required maxlength="160" placeholder="e.g. State Championship 2026"></label>
+        <label id="descriptionField">Description / caption<textarea name="description" rows="3" maxlength="1200" placeholder="Optional details shown with this item"></textarea></label>
+        <label class="youtube-field hidden" id="youtubeField">YouTube video link<input type="text" inputmode="url" name="youtube_url" id="youtubeInput" maxlength="500" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"><span class="field-hint">Paste the link of the YouTube video to show on the website.</span></label>
+        <label class="status-field">Publication status<select name="status" id="statusInput"><option value="published">Published — visible on the public website</option><option value="hidden">Hidden — kept in admin, not shown publicly</option></select></label>
+        <div class="upload-zone" id="uploadZone">
+          <span id="previewWrap" class="image-preview-wrap hidden"><img id="imagePreview" class="image-preview" alt="Image preview"><span id="previewCaption" class="preview-caption">Current image</span></span>
+          <span class="upload-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg></span>
+          <strong id="uploadTitle">Choose an image to upload</strong>
+          <small>PNG, JPG, WEBP or GIF · up to 12 MB</small>
+          <input type="file" name="image" id="imageInput" class="file-input" accept="image/png,image/jpeg,image/webp,image/gif">
+          <label for="imageInput" class="file-button">Choose image</label>
+          <span id="fileName" class="filename">No file selected</span>
+        </div>
+        <div class="form-actions"><button type="button" id="cancelBtn2" class="secondary">Cancel</button><button type="submit" class="primary" id="saveBtn">Publish item</button></div>
+      </form>
+    </section>
+    <div id="notice" class="notice hidden" role="status"></div>
+    <section id="items" class="items"></section>
+    <footer>Velocity Chess Academy · Content administration</footer>
+  </main>
+</div>
+<div id="loginScreen" class="login-screen hidden">
+  <form id="loginForm" class="login-card">
+    <div class="login-brand"><img src="/assets/velocity-logo.png" alt="Velocity Chess Academy" class="login-logo"></div>
+    <div class="eyebrow">Secure access</div><h1>Welcome back.</h1><p>Sign in to manage your academy website.</p>
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <div id="loginError" class="error hidden" role="alert"></div><button class="primary login-submit" type="submit">Sign in</button>
+    <small class="login-note">Administrator access only</small>
+  </form>
+</div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
