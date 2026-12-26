@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5cf00">
+  <meta name="description" content="Explore training sessions, academy moments and chess achievements at Velocity Chess Academy.">
+  <title>Gallery | Velocity Chess Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--font-display:"Archivo","Arial Narrow",Arial,Helvetica,sans-serif;--font-body:"DM Sans",Arial,Helvetica,sans-serif;--yellow:#f5cf00;--ink:#101010}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f4ec;color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+    .topbar{background:#fffdf7;border-bottom:1px solid #e5e0d5}
+    .topbar-inner{width:min(1440px,100% - 36px);margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .topbar img{width:170px;height:auto;display:block}
+    .back-link{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:16px;text-decoration:none;padding:12px 20px;border-radius:999px;min-height:46px}
+    .back-link svg,.nav-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .gallery{width:min(1440px,100%);margin:auto;padding:32px 18px 56px}
+    .gallery h1{font-family:var(--font-display);font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+    .gallery>p{margin:0 0 26px;color:#4f4d46;font-size:18px}
+    .photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    .photo-card{margin:0;min-width:0;background:#fff;border:1px solid #e5dfd1;border-radius:13px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+    .photo-open{display:block;width:100%;height:220px;padding:0;border:0;background:#fff;cursor:zoom-in}
+    .photo-open img{display:block;width:100%;height:100%;object-fit:cover}
+    .photo-open img.press-photo{object-fit:contain;padding:5px}
+    .viewer{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:64px 18px 60px}
+    .viewer.open{display:flex}
+    .viewer img{max-width:96vw;max-height:84vh;max-height:84dvh;object-fit:contain;border-radius:6px}
+    .close{position:absolute;right:16px;top:14px;width:48px;height:48px;border:0;border-radius:50%;font-size:32px;line-height:1;background:#fff;color:#111;cursor:pointer}
+    .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;cursor:pointer;display:grid;place-items:center;padding:0}
+    .nav-btn:hover{background:var(--yellow)}
+    .nav-btn[hidden]{display:none}
+    .prev{left:16px}.next{right:16px}
+    .viewer-label{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:15px;font-weight:700;background:rgba(0,0,0,.6);padding:7px 14px;border-radius:999px}
+    @media(max-width:1100px){.photo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo-open{height:210px}}
+    @media(max-width:800px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.photo-open{height:190px}}
+    @media(max-width:560px){
+      .topbar img{width:140px}.back-link{padding:11px 16px;font-size:15px}
+      .gallery{padding:22px 10px 36px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo-open{height:170px}
+      .viewer{padding:64px 8px 58px}.viewer img{max-width:100%}.nav-btn{width:46px;height:46px;background:rgba(255,255,255,.85)}.prev{left:8px}.next{right:8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" aria-label="Velocity Chess Academy home"><img src="assets/velocity-logo.webp" alt="Velocity Chess Academy"></a>
+      <a class="back-link" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to website</a>
+    </div>
+  </header>
+  <main class="gallery" aria-label="Photo gallery">
+    <h1>Academy gallery</h1>
+    <p>Training sessions, tournaments and achievements. Tap any photo to enlarge it.</p>
+    <div class="photo-grid">
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 1"><img src="assets/image1.webp" alt="Velocity Chess Academy gallery photo 1" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 2"><img src="assets/image2.webp" alt="Velocity Chess Academy gallery photo 2" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 3"><img src="assets/image3.webp" alt="Velocity Chess Academy gallery photo 3" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 4"><img src="assets/image4.webp" alt="Velocity Chess Academy gallery photo 4" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 5"><img src="assets/image5.webp" alt="Velocity Chess Academy gallery photo 5" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 6"><img src="assets/image6.webp" alt="Velocity Chess Academy gallery photo 6" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 7"><img src="assets/image7.webp" alt="Velocity Chess Academy gallery photo 7" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 8"><img src="assets/image8.webp" alt="Velocity Chess Academy gallery photo 8" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 9"><img src="assets/image9.webp" alt="Velocity Chess Academy gallery photo 9" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 10"><img src="assets/image10.webp" alt="Velocity Chess Academy gallery photo 10" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 11"><img src="assets/gallery-extra-01.webp" alt="Velocity Chess Academy gallery photo 11" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 12"><img src="assets/gallery-extra-02.webp" alt="Velocity Chess Academy gallery photo 12" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 13"><img src="assets/gallery-extra-03.webp" alt="Velocity Chess Academy gallery photo 13" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 14"><img src="assets/gallery-extra-04.webp" alt="Velocity Chess Academy gallery photo 14" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 15"><img src="assets/gallery-extra-05.webp" alt="Velocity Chess Academy gallery photo 15" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 16"><img src="assets/gallery-extra-06.webp" alt="Velocity Chess Academy gallery photo 16" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 17"><img src="assets/gallery-extra-07.webp" alt="Velocity Chess Academy gallery photo 17" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 18"><img src="assets/gallery-extra-08.webp" alt="Velocity Chess Academy gallery photo 18" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 19"><img src="assets/gallery-extra-09.webp" alt="Velocity Chess Academy gallery photo 19" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 20"><img src="assets/gallery-extra-10.webp" alt="Velocity Chess Academy gallery photo 20" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 21"><img src="assets/gallery-extra-11.webp" alt="Velocity Chess Academy gallery photo 21" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 22"><img src="assets/gallery-extra-12.webp" alt="Velocity Chess Academy gallery photo 22" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 23"><img src="assets/gallery-extra-13.webp" alt="Velocity Chess Academy gallery photo 23" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 24"><img src="assets/gallery-extra-14.webp" alt="Velocity Chess Academy gallery photo 24" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 25"><img src="assets/gallery-extra-15.webp" alt="Velocity Chess Academy gallery photo 25" loading="lazy" class="press-photo"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 26"><img src="assets/gallery-extra-16.webp" alt="Velocity Chess Academy gallery photo 26" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 27"><img src="assets/achievement-1.webp" alt="Velocity Chess Academy gallery photo 27" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 28"><img src="assets/achievement-2.webp" alt="Velocity Chess Academy gallery photo 28" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 29"><img src="assets/achievement-3.webp" alt="Velocity Chess Academy gallery photo 29" loading="lazy"></button></figure>
+      <figure class="photo-card"><button class="photo-open" type="button" aria-label="Open photo 30"><img src="assets/achievement-4.webp" alt="Velocity Chess Academy gallery photo 30" loading="lazy"></button></figure>
+    </div>
+  </main>
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Enlarged gallery photo">
+    <button class="close" id="closeViewer" type="button" aria-label="Close photo">&times;</button>
+    <button class="nav-btn prev" id="prevPhoto" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="viewerImage" src="" alt="">
+    <button class="nav-btn next" id="nextPhoto" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="viewer-label" id="viewerLabel"></div>
+  </div>
+  <script>
+    (function () {
+      var viewer = document.getElementById('viewer'),
+          viewerImage = document.getElementById('viewerImage'),
+          viewerLabel = document.getElementById('viewerLabel'),
+          prevBtn = document.getElementById('prevPhoto'),
+          nextBtn = document.getElementById('nextPhoto'),
+          imgs = [], pos = 0, bound = false, lastFocus = null;
+
+      function show(n) {
+        pos = (n + imgs.length) % imgs.length;
+        viewerImage.src = imgs[pos].currentSrc || imgs[pos].src;
+        viewerImage.alt = imgs[pos].alt;
+        viewerLabel.textContent = (pos + 1) + ' / ' + imgs.length;
+        prevBtn.hidden = nextBtn.hidden = imgs.length < 2;
+      }
+      function open(n) {
+        lastFocus = document.activeElement;
+        show(n);
+        viewer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('closeViewer').focus({ preventScroll: true });
+      }
+      function close() {
+        viewer.classList.remove('open');
+        viewerImage.src = '';
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      }
+      function bind() {
+        imgs = Array.prototype.slice.call(document.querySelectorAll('.photo-open img'));
+        imgs.forEach(function (img, i) {
+          img.closest('button').addEventListener('click', function () { open(i); });
+        });
+        if (bound) return;
+        bound = true;
+        document.getElementById('closeViewer').addEventListener('click', close);
+        prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(pos - 1); });
+        nextBtn.addEventListener('click', function (e) { e.stopPropagation(); show(pos + 1); });
+        viewer.addEventListener('click', function (e) { if (e.target === viewer) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!viewer.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          if (e.key === 'ArrowRight') show(pos + 1);
+          if (e.key === 'ArrowLeft') show(pos - 1);
+        });
+        var sx = 0, sy = 0;
+        viewer.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        viewer.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(pos + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+      window.bindGalleryViewer = bind;
+      bind();
+    })();
+  </script>
+<script src="config.js"></script>
+<script src="dynamic-content.js"></script>
+</body>
+</html>

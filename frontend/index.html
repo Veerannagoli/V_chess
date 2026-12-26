@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Velocity Chess Academy — personalised chess coaching with International Master Krishna Teja. Online, private, group and tournament training for ambitious players.">
+  <meta name="theme-color" content="#f4c400">
+  <meta property="og:title" content="Velocity Chess Academy | Train With IM Krishna Teja">
+  <meta property="og:description" content="Professional chess coaching built around your game, your goals and your next breakthrough.">
+  <title>Velocity Chess Academy | Train With IM Krishna Teja</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span><b>VELOCITY</b> — Serious chess. Personal coaching. Real progress.</span>
+      <a href="#contact">Book a free trial</a>
+    </div>
+  </div>
+
+
+  <!-- ACHIEVEMENTS POP-UP (shown when the website opens) -->
+  <div class="ach-popup-overlay" id="achPopup" role="dialog" aria-modal="true" aria-labelledby="achPopupTitle" hidden>
+    <div class="ach-popup">
+      <button type="button" class="ach-popup-close" id="achPopupClose" aria-label="Close achievements pop-up">&times;</button>
+      <div class="ach-popup-timer" aria-hidden="true"></div>
+      <div class="ach-popup-head">
+        <span>VELOCITY CHESS ACADEMY</span>
+        <h2 id="achPopupTitle">Our Student Achievements</h2>
+        <p>Congratulations to our champions!</p>
+      </div>
+      <div class="ach-popup-grid">
+        <figure><img src="assets/achievements/deekshitha.webp" alt="Deekshitha — Student Achievement" decoding="async"><figcaption><b>Deekshitha</b><span>Student Achievement</span></figcaption></figure>
+        <figure><img src="assets/achievements/advik-n-reddy.webp" alt="Advik N. Reddy — National Champion" decoding="async"><figcaption><b>Advik N. Reddy</b><span>National Champion</span></figcaption></figure>
+        <figure><img src="assets/achievements/keerthika.webp" alt="Keerthika — 3rd Place" decoding="async"><figcaption><b>Keerthika</b><span>3rd Place</span></figcaption></figure>
+        <figure><img src="assets/achievements/saryu.webp" alt="Saryu — Student Achievement" decoding="async"><figcaption><b>Saryu</b><span>Student Achievement</span></figcaption></figure>
+        <figure><img src="assets/achievements/telangana-team.webp" alt="Telangana Team — Team Achievement" decoding="async"><figcaption><b>Telangana Team</b><span>Team Achievement</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#home" aria-label="Velocity Chess Academy home">
+        <img src="assets/velocity-logo.webp" alt="Velocity Chess Academy">
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a class="active" href="#home">Home</a>
+        <a href="#coach">The Coach</a>
+        <a href="#programs">Programs</a>
+        <a href="#method">Method</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#gallery" class="video-nav-link">Gallery</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-button" href="#contact">Talk on WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-yellow"></div>
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> INDIA • ONLINE WORLDWIDE</div>
+          <h1>Chess is not about<br class="h1-break"> <span>the next move.</span><br class="h1-break"> It is about <i>seeing</i> it.</h1>
+          <p class="hero-text">
+            Personalised chess training with <strong>IM Krishna Teja</strong> — for players who want stronger thinking, better decisions and measurable progress.
+          </p>
+
+          <div class="hero-microproof">
+            <div class="mini-avatars">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3.500 3.500 0 0 0-2 6.400c-1.500.8-2.500 2.200-2.500 3.600h-1.500v2h2.500c0 1.500-.5 2.800-2 4h12c-1.500-1.200-2-2.500-2-4H18v-2h-1.500c0-1.400-1-2.800-2.500-3.600A3.500 3.500 0 0 0 12 3z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h11v-2H7v2zm1-3h9c0-3 .5-5-1-7 1-1 2-2.500 2-4.500C18 3.500 15 2 12 2 8 2 6 4.500 6 7l-3 3.500 2.500 2 2-1.500c.5 1 1.500 1.500 2.500 1.500C8.500 14 8 16 8 18z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3v2h2V3h4v2h2V3h3v6l-2 2v6l2 2v2H5v-2l2-2v-6L5 9V3z"/></svg></span>
+            </div>
+            <div>
+              <b>For beginners to ambitious tournament players</b>
+              <small>1:1 • Group • Online • Tournament preparation</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="yellow-frame"></div>
+          <div class="achievement-carousel" aria-label="Velocity Chess Academy achievement images">
+            <div class="achievement-track">
+              <img src="assets/achievement-1.webp" alt="Velocity Chess Academy student achievement photograph 1" class="achievement-slide active">
+              <img src="assets/achievement-2.webp" alt="Velocity Chess Academy student achievement photograph 2" class="achievement-slide">
+              <img src="assets/achievement-3.webp" alt="Velocity Chess Academy student achievement photograph 3" class="achievement-slide">
+              <img src="assets/achievement-4.webp" alt="Velocity Chess Academy student achievement photograph 4" class="achievement-slide">
+              <img src="assets/achievement-5.webp" alt="Velocity Chess Academy student achievement photograph 5" class="achievement-slide">
+              <img src="assets/achievement-6.webp" alt="Velocity Chess Academy student achievement photograph 6" class="achievement-slide" loading="lazy">
+              <img src="assets/achievement-7.webp" alt="Velocity Chess Academy student achievement photograph 7" class="achievement-slide" loading="lazy">
+            </div>
+            <div class="achievement-controls" aria-label="Achievement image controls">
+              <button type="button" class="achievement-arrow achievement-prev" aria-label="Previous achievement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="achievement-count" aria-live="off"><b>1</b> / 7</div>
+              <button type="button" class="achievement-arrow achievement-next" aria-label="Next achievement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="hero-badge">
+            <strong>IM</strong>
+            <span>KRISHNA<br>TEJA</span>
+          </div>
+          <div class="rating-pill"><b>1 GM NORM</b><span>International Master</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust">
+      <div class="container trust-inner">
+        <div><strong>IM</strong><span>International Master</span></div>
+        <div><strong>1</strong><span>Grandmaster Norm</span></div>
+        <div><strong>20+</strong><span>Years in competitive chess</span></div>
+        <div><strong>5+</strong><span>Years full-time coaching</span></div>
+        <div><strong>INDIA</strong><span>Online & offline training</span></div>
+      </div>
+    </section>
+
+    <!-- COACH -->
+    <section class="section coach-section" id="coach">
+      <div class="container coach-grid">
+        <div class="coach-gallery">
+          <div class="gallery-main">
+            <img src="assets/coach-krishna-teja.webp" alt="IM Krishna Teja playing competitive chess">
+          </div>
+          <div class="gallery-small">
+            <img src="assets/group-chess-training.webp" alt="Students learning chess in a group">
+          </div>
+          <div class="gallery-tag">COACHING<br><b>WITH PURPOSE</b></div>
+        </div>
+
+        <div class="section-copy">
+          <div class="section-label">The coach</div>
+          <h2>Learn from someone who has played the game.</h2>
+          <p class="lead">Velocity Chess Academy is founded and led by <strong>IM Krishna Teja</strong>, an International Master from India and a full-time chess coach.</p>
+          <p>His coaching starts with the player — their thought process, strengths, weaknesses and goals. The training is then built around the positions and decisions that actually matter in their games.</p>
+
+          <div class="coach-signature">
+            <div class="signature-mark">K T</div>
+            <div><b>IM Krishna Teja</b><span>Founder & Head Coach, Velocity Chess Academy</span></div>
+          </div>
+
+          <a class="arrow-link" href="#contact">Discuss your chess goals</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="section programs-section" id="programs">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">Training programs</div>
+          <h2>Choose the training that fits your ambition.</h2>
+          <p>Every program is designed to move the player from “knowing chess” to understanding what to do over the board.</p>
+        </div>
+
+        <div class="programs-grid">
+          <article class="program featured">
+            <div class="program-top">PERSONALISED</div>
+            <div class="program-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h11v-2H7v2zm1-3h9c0-3 .5-5-1-7 1-1 2-2.500 2-4.500C18 3.500 15 2 12 2 8 2 6 4.500 6 7l-3 3.500 2.500 2 2-1.500c.5 1 1.500 1.500 2.500 1.500C8.500 14 8 16 8 18z"/></svg></div>
+            <h3>Private Coaching</h3>
+            <p>One-to-one sessions built around the player's level, games and goals.</p>
+            <ul>
+              <li>Game analysis</li>
+              <li>Opening & middlegame work</li>
+              <li>Personalised practice</li>
+              <li>Progress-focused feedback</li>
+            </ul>
+            <a href="#contact">Ask about 1:1 coaching</a>
+          </article>
+
+          <article class="program">
+            <div class="program-top">STRUCTURED</div>
+            <div class="program-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3.500 3.500 0 0 0-2 6.400c-1.500.8-2.500 2.200-2.500 3.600h-1.500v2h2.500c0 1.500-.5 2.800-2 4h12c-1.500-1.200-2-2.500-2-4H18v-2h-1.500c0-1.400-1-2.800-2.500-3.600A3.500 3.500 0 0 0 12 3z"/></svg></div>
+            <h3>Group Training</h3>
+            <p>Small-group learning with practical positions, puzzles and training games.</p>
+            <ul>
+              <li>Level-based batches</li>
+              <li>Problem solving</li>
+              <li>Practice games</li>
+              <li>Interactive learning</li>
+            </ul>
+            <a href="#contact">Find the right batch</a>
+          </article>
+
+          <article class="program">
+            <div class="program-top">COMPETITIVE</div>
+            <div class="program-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3v2h2V3h4v2h2V3h3v6l-2 2v6l2 2v2H5v-2l2-2v-6L5 9V3z"/></svg></div>
+            <h3>Tournament Training</h3>
+            <p>Focused preparation for players ready to compete, improve ratings and perform under pressure.</p>
+            <ul>
+              <li>Game preparation</li>
+              <li>Practical positions</li>
+              <li>Post-game review</li>
+              <li>Competitive mindset</li>
+            </ul>
+            <a href="#contact">Plan tournament training</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="method-section" id="method">
+      <div class="method-accent"></div>
+      <div class="container">
+        <div class="method-heading">
+          <div class="section-label light">The Velocity method</div>
+          <h2>Don't just learn moves. Learn how to think.</h2>
+          <p>A simple, player-first cycle that turns lessons into better decisions over the board.</p>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-step">
+            <span>01</span><div class="step-number">DIAGNOSE</div>
+            <h3>Understand the player.</h3>
+            <p>We identify strengths, weaknesses, habits and goals before deciding what to train.</p>
+          </div>
+          <div class="method-step">
+            <span>02</span><div class="step-number">TRAIN</div>
+            <h3>Build the right skills.</h3>
+            <p>Lessons focus on concepts and positions that directly address the player's needs.</p>
+          </div>
+          <div class="method-step">
+            <span>03</span><div class="step-number">PRACTICE</div>
+            <h3>Make decisions.</h3>
+            <p>Puzzles, training games and practical positions turn knowledge into playing strength.</p>
+          </div>
+          <div class="method-step">
+            <span>04</span><div class="step-number">REVIEW</div>
+            <h3>Measure the progress.</h3>
+            <p>Games are reviewed, lessons evolve and the next training cycle becomes clearer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE STORY -->
+    <section class="section image-story">
+      <div class="container">
+        <div class="story-heading">
+          <div class="section-label">The experience</div>
+          <h2>From the first lesson to the tournament hall.</h2>
+        </div>
+
+        <div class="story-grid">
+          <figure class="story-card large">
+            <img src="assets/group-chess-training-2.webp" alt="Children practising chess together">
+            <figcaption><span>GROUP LEARNING</span><b>Confidence grows when students think together.</b></figcaption>
+          </figure>
+          <figure class="story-card">
+            <img src="assets/student-online-chess.webp" alt="Student learning chess online">
+            <figcaption><span>ONLINE TRAINING</span><b>Serious coaching, wherever you are.</b></figcaption>
+          </figure>
+          <figure class="story-card">
+            <img src="assets/coach-training-student.webp" alt="Coach working with a young chess player">
+            <figcaption><span>COACHING</span><b>Every position becomes a lesson.</b></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="section achievements-section" id="achievements">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-label">Student achievements</div>
+          <h2>Proud moments from our champions.</h2>
+          <p>Every medal and trophy is the result of dedication, discipline and smart training.</p>
+        </div>
+        <div class="ach-grid">
+          <figure class="ach-card">
+            <div class="ach-photo"><img src="assets/achievements/deekshitha.webp" alt="Deekshitha — Student Achievement" loading="lazy" decoding="async"></div>
+            <figcaption><span>Student Achievement</span><b>Deekshitha</b></figcaption>
+          </figure>
+          <figure class="ach-card">
+            <div class="ach-photo"><img src="assets/achievements/advik-n-reddy.webp" alt="Advik N. Reddy — National Champion" loading="lazy" decoding="async"></div>
+            <figcaption><span>National Champion</span><b>Advik N. Reddy</b></figcaption>
+          </figure>
+          <figure class="ach-card">
+            <div class="ach-photo"><img src="assets/achievements/keerthika.webp" alt="Keerthika — 3rd Place" loading="lazy" decoding="async"></div>
+            <figcaption><span>3rd Place</span><b>Keerthika</b></figcaption>
+          </figure>
+          <figure class="ach-card">
+            <div class="ach-photo"><img src="assets/achievements/saryu.webp" alt="Saryu — Student Achievement" loading="lazy" decoding="async"></div>
+            <figcaption><span>Student Achievement</span><b>Saryu</b></figcaption>
+          </figure>
+          <figure class="ach-card">
+            <div class="ach-photo"><img src="assets/achievements/telangana-team.webp" alt="Telangana Team — Team Achievement" loading="lazy" decoding="async"></div>
+            <figcaption><span>Team Achievement</span><b>Telangana Team</b></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section academy-videos-section gallery-section" id="gallery">
+      <div class="container">
+        <div class="academy-videos-heading">
+          <div>
+            <div class="section-label">Velocity in motion</div>
+            <h2>See the academy. Explore the gallery.</h2>
+          </div>
+          <p>Take a closer look at training, tournaments and the moments that make Velocity Chess Academy special.</p>
+        </div>
+
+        <div class="youtube-cards gallery-video-cards" aria-label="Velocity Chess Academy YouTube videos">
+          <a class="youtube-card" href="https://www.youtube.com/watch?v=Ai_6k0K2uIs">
+            <span class="youtube-thumb"><img src="https://i.ytimg.com/vi/Ai_6k0K2uIs/hqdefault.jpg" alt="Velocity Chess Academy YouTube video thumbnail"><span class="youtube-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg></span></span>
+            <span class="youtube-copy"><b>Velocity Chess Academy</b><small>Watch on YouTube</small></span>
+            <span class="youtube-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+          <a class="youtube-card" href="https://www.youtube.com/watch?v=Y8B9Qj0PVYA">
+            <span class="youtube-thumb"><img src="https://i.ytimg.com/vi/Y8B9Qj0PVYA/hqdefault.jpg" alt="Training and Chess YouTube video thumbnail"><span class="youtube-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg></span></span>
+            <span class="youtube-copy"><b>Training &amp; Chess</b><small>Watch on YouTube</small></span>
+            <span class="youtube-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+          <a class="youtube-card" href="https://www.youtube.com/watch?v=ax3_Ryae_GY">
+            <span class="youtube-thumb"><img src="https://i.ytimg.com/vi/ax3_Ryae_GY/hqdefault.jpg" alt="Learn Think Compete YouTube video thumbnail"><span class="youtube-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg></span></span>
+            <span class="youtube-copy"><b>Learn. Think. Compete.</b><small>Watch on YouTube</small></span>
+            <span class="youtube-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+
+        <div class="gallery-action">
+          <a class="arrow-link" href="#full-gallery">View the full gallery</a>
+        </div>
+
+        <div class="quote-block video-quote">
+          <span class="quote-mark">“</span>
+          <div>
+            <p>Strong chess is not about remembering more moves. It is about seeing the position clearly enough to make the right decision.</p>
+            <span class="quote-by">— Velocity Chess Academy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL GALLERY -->
+    <section class="full-gallery" id="full-gallery" aria-label="Velocity Chess Academy full gallery">
+      <div class="container">
+        <div class="full-gallery-heading">
+          <div>
+            <div class="section-label">Gallery</div>
+            <h2>More academy moments.</h2>
+          </div>
+          <a class="arrow-link" href="#gallery">Back to gallery preview</a>
+        </div>
+        <div class="full-gallery-grid" id="galleryMain">
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 01"><img src="assets/image1.webp" alt="Velocity Chess Academy gallery image 01" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 02"><img src="assets/image2.webp" alt="Velocity Chess Academy gallery image 02" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 03"><img src="assets/image3.webp" alt="Velocity Chess Academy gallery image 03" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 04"><img src="assets/image4.webp" alt="Velocity Chess Academy gallery image 04" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 05"><img src="assets/image5.webp" alt="Velocity Chess Academy gallery image 05" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 06"><img src="assets/image6.webp" alt="Velocity Chess Academy gallery image 06" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 07"><img src="assets/image7.webp" alt="Velocity Chess Academy gallery image 07" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 08"><img src="assets/image8.webp" alt="Velocity Chess Academy gallery image 08" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 09"><img src="assets/image9.webp" alt="Velocity Chess Academy gallery image 09" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy gallery image 10"><img src="assets/image10.webp" alt="Velocity Chess Academy gallery image 10" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="gallery-more">
+          <button type="button" class="view-more-btn" id="viewMoreBtn" aria-haspopup="dialog" aria-controls="galleryPanel">View more photos</button>
+          <small>20 more moments inside</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: VIEW MORE SLIDE -->
+    <div class="gallery-panel" id="galleryPanel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="More gallery images">
+      <div class="gallery-panel-bar">
+        <button type="button" class="panel-back" id="panelClose" aria-label="Back to gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+        <div class="panel-title"><b>More academy moments</b><small>20 photos · tap any photo to enlarge</small></div>
+      </div>
+      <div class="gallery-panel-body">
+        <div class="full-gallery-grid panel-grid" id="galleryMore">
+          <button type="button" class="gal-item" aria-label="Open image: Chess player receiving an award and certificate"><img src="assets/gallery-extra-01.webp" alt="Chess player receiving an award and certificate" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Chess player receiving a medal at an award ceremony"><img src="assets/gallery-extra-02.webp" alt="Chess player receiving a medal at an award ceremony" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Under-14 chess team celebrating with a trophy"><img src="assets/gallery-extra-03.webp" alt="Under-14 chess team celebrating with a trophy" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: National Under-13 Open and Girls Chess Championship 2025 award ceremony"><img src="assets/gallery-extra-04.webp" alt="National Under-13 Open and Girls Chess Championship 2025 award ceremony" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: National Under-13 Championship 2025 winner with trophy and prize cheque"><img src="assets/gallery-extra-05.webp" alt="National Under-13 Championship 2025 winner with trophy and prize cheque" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Player at an international chess event in Portugal 2026"><img src="assets/gallery-extra-06.webp" alt="Player at an international chess event in Portugal 2026" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Chess player receiving an award at a public ceremony"><img src="assets/gallery-extra-07.webp" alt="Chess player receiving an award at a public ceremony" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Under-17 national runner-up award ceremony in Bangalore, 2015"><img src="assets/gallery-extra-08.webp" alt="Under-17 national runner-up award ceremony in Bangalore, 2015" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Colour newspaper coverage of a chess achievement"><img class="press-image" src="assets/gallery-extra-09.webp" alt="Colour newspaper coverage of a chess achievement" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Historical newspaper clipping about a chess achievement"><img class="press-image" src="assets/gallery-extra-10.webp" alt="Historical newspaper clipping about a chess achievement" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Newspaper report about chess achievement and award presentation"><img class="press-image" src="assets/gallery-extra-11.webp" alt="Newspaper report about chess achievement and award presentation" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Newspaper report about a chess tournament achievement"><img class="press-image" src="assets/gallery-extra-12.webp" alt="Newspaper report about a chess tournament achievement" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Newspaper article featuring a chess player"><img class="press-image" src="assets/gallery-extra-13.webp" alt="Newspaper article featuring a chess player" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Colour newspaper coverage of chess tournament achievements"><img class="press-image" src="assets/gallery-extra-14.webp" alt="Colour newspaper coverage of chess tournament achievements" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Newspaper coverage of chess tournament achievements, greyscale edition"><img class="press-image" src="assets/gallery-extra-15.webp" alt="Newspaper coverage of chess tournament achievements, greyscale edition" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open image: Velocity Chess Academy congratulatory poster celebrating rating gains"><img class="press-image" src="assets/gallery-extra-16.webp" alt="Velocity Chess Academy congratulatory poster celebrating rating gains" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open gallery image 17"><img src="assets/gallery-extra-17.webp" alt="Velocity Chess Academy gallery image 17" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open gallery image 18"><img src="assets/gallery-extra-18.webp" alt="Velocity Chess Academy gallery image 18" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open gallery image 19"><img src="assets/gallery-extra-19.webp" alt="Velocity Chess Academy gallery image 19" loading="lazy" decoding="async"></button>
+          <button type="button" class="gal-item" aria-label="Open gallery image 20"><img src="assets/gallery-extra-20.webp" alt="Velocity Chess Academy gallery image 20" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY IMAGE LIGHTBOX -->
+    <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Expanded gallery image">
+      <button class="gallery-lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous image">‹</button>
+      <img id="galleryLightboxImage" src="" alt="">
+      <button class="lb-nav lb-next" type="button" aria-label="Next image">›</button>
+      <div class="lb-counter" id="lbCounter"></div>
+    </div>
+
+    <!-- RESULTS -->
+    <section class="section results-section" id="results">
+      <div class="container">
+        <div class="results-grid">
+          <div class="results-copy">
+            <div class="section-label">Credentials</div>
+            <h2>Competitive experience. Coaching with context.</h2>
+            <p>IM Krishna Teja brings more than a title to the classroom. His playing career includes national and international competition, while his coaching work focuses on developing practical, thinking players.</p>
+            <a class="arrow-link" href="#contact">Ask about the training approach</a>
+          </div>
+
+          <div class="credential-panel">
+            <div class="credential"><b>2411</b><span>Peak FIDE rating</span></div>
+            <div class="credential"><b>1</b><span>Grandmaster norm</span></div>
+            <div class="credential"><b>2015</b><span>International Master title</span></div>
+            <div class="credential"><b>20+</b><span>Years playing experience</span></div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- CTA / WHATSAPP -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="section-label">Start here</div>
+          <h2>Tell us about your chess journey.</h2>
+          <p>Whether you are starting from zero, preparing for tournaments or looking for a more serious training plan, send us your details. We'll continue the conversation on WhatsApp.</p>
+
+          <div class="contact-points">
+            <div><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></span><b>Free initial discussion</b></div>
+            <div><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></span><b>Training matched to your level</b></div>
+            <div><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></span><b>Online & offline options</b></div>
+          </div>
+
+          <a class="whatsapp-direct" href="https://wa.me/918500564155" target="_blank" rel="noopener">
+            <span class="wa-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.300 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-1.900.9-2.200.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.400.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.300z"/></svg></span>
+            <span><small>DIRECT WHATSAPP</small><b>+91 85005 64155</b></span>
+          </a>
+        </div>
+
+        <form class="lead-form" id="leadForm">
+          <div class="form-heading">
+            <span>ENQUIRY &amp; FEEDBACK FORM</span>
+            <h3>Enquiries &amp; Feedback</h3>
+          </div>
+
+          <label>Form Type
+            <select id="formType" name="formType" required>
+              <option value="Enquiry">Enquiry — about coaching</option>
+              <option value="Feedback">Feedback — about my experience</option>
+            </select>
+          </label>
+
+          <label>Parent / Player Name
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </label>
+
+          <div class="form-row">
+            <label>WhatsApp Number
+              <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+            </label>
+            <label data-for="Enquiry">Player Age
+              <input type="number" id="age" name="age" min="4" max="80" placeholder="Age">
+            </label>
+          </div>
+
+          <label data-for="Enquiry">Current Level
+            <select id="level" name="level" required>
+              <option value="">Select a level</option>
+              <option>Beginner / New to chess</option>
+              <option>School / Casual player</option>
+              <option>Intermediate</option>
+              <option>Rated / Tournament player</option>
+              <option>Advanced / Competitive</option>
+            </select>
+          </label>
+
+          <label data-for="Enquiry">What are you looking for?
+            <select id="program" name="program" required>
+              <option value="">Select training</option>
+              <option>Private 1:1 Coaching</option>
+              <option>Group Training</option>
+              <option>Tournament Training</option>
+              <option>Not sure — recommend a program</option>
+            </select>
+          </label>
+
+          <label data-for="Feedback" hidden>Feedback About
+            <select id="fbTopic" name="fbTopic">
+              <option value="">Select a topic</option>
+              <option>Coaching sessions</option>
+              <option>Online classes</option>
+              <option>Tournament preparation</option>
+              <option>Website</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label data-for="Feedback" hidden>Your Rating
+            <select id="fbRating" name="fbRating">
+              <option value="">Select a rating</option>
+              <option>5 — Excellent</option>
+              <option>4 — Very good</option>
+              <option>3 — Good</option>
+              <option>2 — Fair</option>
+              <option>1 — Needs improvement</option>
+            </select>
+          </label>
+
+          <label><span id="messageLabel">Goal / Message</span>
+            <textarea id="message" name="message" rows="3" placeholder="e.g. Improve tournament performance, prepare for rating, learn from basics..."></textarea>
+          </label>
+
+          <button class="button button-dark form-button" type="submit"id="formSubmit">Continue on WhatsApp</button>
+          <p class="form-note">Your details stay in this message. No account or app download required.</p>
+          <div class="form-success" id="formSuccess" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <a class="footer-logo" href="#home"><img src="assets/velocity-logo.webp" alt="Velocity Chess Academy"></a>
+      <p class="footer-promise">Professional chess coaching for players who want to think better, play stronger and compete with confidence.</p>
+      <a class="footer-wa" href="https://wa.me/918500564155" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Velocity Chess Academy. All rights reserved.</span>
+      <span>Developed by FHUB</span>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+<script src="config.js"></script>
+<script src="dynamic-content.js"></script>
+</body>
+</html>
